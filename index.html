@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مكتب برقيات الشؤون الإدارية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #FFD700;       /* أصفر ذهبي */
+      --dark-bg: #1e152a;
+      --card-bg: rgba(28, 18, 45, 0.82);
+      --text-color: #ffffff;
+      --border-color: rgba(255, 215, 0, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      position: relative;
+    }
+
+    /* خلفية بتدرج ناعم بين اللونين */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e0d570, #dfdcbb);
+      z-index: -2;
+    }
+
+    /* الصورة المتحركة */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('1.gif') center center / 45% no-repeat;
+      z-index: -1;
+      opacity: 0.9;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 920px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 215, 0, 0.15);
+    }
+
+    .copyright-top {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      z-index: 10;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      width: 190px;
+      height: 52px;
+      background: url('logo-bg.png') center center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      border-radius: 10px;
+      z-index: 2;
+      padding: 0 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin: 0 0 24px;
+      font-size: 26px;
+      color: var(--text-color);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      letter-spacing: 1px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 26px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 11px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 32px;
+      background: rgba(255, 215, 0, 0.08);
+      color: var(--text-color);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+    .tab-btn:hover {
+      background: rgba(255, 215, 0, 0.18);
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #000;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+      border-color: var(--primary);
+    }
+
+    .tab-content { display: none; animation: fadeIn 0.35s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+    .section { margin-bottom: 22px; }
+    .label { display: block; margin-bottom: 7px; font-size: 15px; font-weight: 700; color: var(--text-color); }
+    .help { font-size: 12px; opacity: 0.75; margin-top: 5px; color: var(--text-color); }
+
+    input[type="text"], input[type="number"], input[type="time"], select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: rgba(20, 12, 38, 0.7);
+      color: var(--text-color);
+      font-size: 15px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.25);
+      transition: all 0.2s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.3);
+    }
+
+    .primary {
+      margin-top: 16px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 32px;
+      background: var(--primary);
+      color: #000;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+      transition: all 0.25s ease;
+    }
+    .primary:hover {
+      background: #e6c200;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255, 215, 0, 0.5);
+    }
+
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+    .copy-btn {
+      background: #ff6b6b;
+      color: #fff;
+      border: none;
+      border-radius: 32px;
+      padding: 13px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+      transition: all 0.2s ease;
+    }
+    .copy-btn:hover {
+      background: #ff5252;
+      transform: translateY(-2px);
+    }
+
+    .result-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(20, 12, 38, 0.7);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      font-size: 15px;
+      white-space: pre-wrap;
+      font-family: monospace;
+      color: var(--text-color);
+      line-height: 1.5;
+    }
+
+    .copyright-bottom {
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 20px;
+      padding-bottom: 20px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="copyright-top"></div>
+
+    <div class="logo">
+      <img src="1.png" alt="" />
+      <span>حرس الحدود</span>
+    </div>
+
+    <h1>مكتب برقيات الشؤون الإدارية</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab1">إجازة خارجية</button>
+      <button class="tab-btn" data-tab="tab2">انتداب</button>
+      <button class="tab-btn" data-tab="tab3">إجازة داخلية</button>
+      <button class="tab-btn" data-tab="tab6">فصل / استقالة</button>
+      <button class="tab-btn" data-tab="tab4">طلب رول</button>
+      <button class="tab-btn" data-tab="tab5">مصادرة العهدة</button>
+    </div>
+
+    <!-- تبويب 1: إجازة خارجية -->
+    <div id="tab1" class="tab-content active">
+      <div class="section">
+        <span class="label">ايدي الشخص   (User ID)</span>
+        <input type="text" id="extId" placeholder="مثال: 853047739385774092" />
+        <div class="help">يجب أن يكون أرقامًا فقط</div>
+      </div>
+      <div class="section">
+        <span class="label">مدة الإجازة</span>
+        <select id="extDays">
+          <option value="7">7 أيام</option>
+          <option value="12">12 يوم</option>
+          <option value="15">15 يوم</option>
+          <option value="21">21 يوم</option>
+        </select>
+      </div>
+      <input type="hidden" id="extStart" />
+      <div class="actions">
+        <button class="primary" id="genExt">إنشاء البرقية</button>
+        <button class="copy-btn" onclick="copyFrom('outExt')">اضغط لنسخ</button>
+      </div>
+      <div class="section">
+        <textarea id="outExt" readonly class="result-box"></textarea>
+      </div>
+    </div>
+
+    <!-- تبويب 2: انتداب -->
+    <div id="tab2" class="tab-content">
+      <div class="section">
+        <span class="label">المعرف (User ID)</span>
+        <input type="text" id="depId" placeholder="مثال: 853047739385774092" />
+        <div class="help">يجب أن يكون أرقامًا فقط</div>
+      </div>
+      <div class="section">
+        <span class="label">مدة الانتداب</span>
+        <select id="depDays">
+          <option value="1">1 يوم</option>
+          <option value="2">2 يوم</option>
+          <option value="3">3 أيام</option>
+          <option value="4">4 أيام</option>
+          <option value="5">5 أيام</option>
+        </select>
+      </div>
+      <div class="section">
+        <span class="label">القطاع المنتدب إليه</span>
+        <select id="depSector">
+          <option value="">اختر القطاع</option>
+          <option value="<@&1071933310764335174>">الامن العام</option>
+          <option value="<@&1071933365839724575>">الهلال الاحمر</option>
+          <option value="<@&1071933352497664010>">كراج الميكانيك</option>
+          <option value="<@&1311829743326203997>">امن الطرق</option>
+          <option value="<@&1253053715191955486>">سريت الطوارئ</option>
+          <option value="<@&1071933340518727842>">امن المنشات</option>
+        </select>
+      </div>
+      <input type="hidden" id="depStart" />
+      <div class="actions">
+        <button class="primary" id="genDep">إنشاء البرقية</button>
+        <button class="copy-btn" onclick="copyFrom('outDep')">نسخ</button>
+      </div>
+      <div class="section">
+        <textarea id="outDep" readonly class="result-box"></textarea>
+      </div>
+    </div>
+
+    <!-- تبويب 3: إجازة داخلية -->
+    <div id="tab3" class="tab-content">
+      <div class="section">
+        <span class="label">معرف العسكري (User ID)</span>
+        <input type="text" id="intId" placeholder="مثال: 853047739385774092" />
+        <div class="help">يجب أن يكون أرقامًا فقط</div>
+      </div>
+      <div class="section">
+        <span class="label">معرف محرر الإجازة (User ID)</span>
+        <input type="text" id="editorId" placeholder="مثال: 1410524281074483211" />
+        <div class="help">يجب أن يكون أرقامًا فقط</div>
+      </div>
+      <div class="section">
+        <span class="label">مدة الإجازة</span>
+        <select id="intHours">
+          <option value="12">12 ساعة</option>
+          <option value="15">15 ساعة</option>
+          <option value="24">24 ساعة</option>
+        </select>
+      </div>
+      <div class="section">
+        <span class="label">رصيد الساعات المتبقية</span>
+        <input type="number" id="intRemaining" min="0" value="0" placeholder="مثال: 20" />
+      </div>
+      <div class="section">
+        <span class="label">يوم البدء</span>
+        <select id="intStartDay">
+          <option value="الأحد">الأحد</option>
+          <option value="الإثنين">الإثنين</option>
+          <option value="الثلاثاء">الثلاثاء</option>
+          <option value="الأربعاء">الأربعاء</option>
+          <option value="الخميس">الخميس</option>
+          <option value="الجمعة">الجمعة</option>
+          <option value="السبت">السبت</option>
+        </select>
+      </div>
+      <div class="section">
+        <span class="label">وقت البدء</span>
+        <input type="time" id="intStartTime" value="12:00" />
+      </div>
+      <div class="section">
+        <span class="label">يوم الانتهاء</span>
+        <select id="intEndDay">
+          <option value="الأحد">الأحد</option>
+          <option value="الإثنين">الإثنين</option>
+          <option value="الثلاثاء">الثلاثاء</option>
+          <option value="الأربعاء">الأربعاء</option>
+          <option value="الخميس">الخميس</option>
+          <option value="الجمعة">الجمعة</option>
+          <option value="السبت">السبت</option>
+        </select>
+      </div>
+      <div class="section">
+        <span class="label">وقت الانتهاء</span>
+        <input type="time" id="intEndTime" value="18:00" />
+      </div>
+      <div class="actions">
+        <button class="primary" id="genInt">إنشاء البرقية</button>
+        <button class="copy-btn" onclick="copyFrom('outInt')">نسخ</button>
+      </div>
+      <div class="section">
+        <textarea id="outInt" readonly class="result-box"></textarea>
+      </div>
+    </div>
+
+    <!-- تبويب 6: فصل / استقالة -->
+    <div id="tab6" class="tab-content">
+      <div class="section">
+        <span class="label">نوع القرار</span>
+        <select id="dismissalType">
+          <option value="">اختر النوع</option>
+          <option value="فصل">فصل</option>
+          <option value="استقالة">استقالة</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <span class="label">اسم الشخص</span>
+        <input type="text" id="personName" placeholder="مثال: محمد احمد" />
+      </div>
+      <div class="section">
+        <span class="label">معرف الشخص (User ID)</span>
+        <input type="text" id="personId" placeholder="مثال: 853047739385774092" />
+        <div class="help">يجب أن يكون أرقامًا فقط</div>
+      </div>
+
+      <!-- حقل الكود (يظهر دائمًا عندما يُختار نوع القرار) -->
+      <div class="section" id="codeField" style="display: none;">
+        <span class="label">الكود الوضيفي</span>
+        <input type="number" id="personCode" min="0" value="0" placeholder="مثال: 55" />
+      </div>
+
+      <!-- حقل الرتبة (يظهر فقط عند "فصل") -->
+      <div class="section" id="rankField" style="display: none;">
+        <span class="label">الرتبة</span>
+        <select id="personRank">
+          <option value="عريف">عريف</option>
+          <option value="جندي أول">جندي أول</option>
+          <option value="جندي">جندي</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="genDismissal">إنشاء البرقية</button>
+        <button class="copy-btn" onclick="copyFrom('outDismissal')">نسخ</button>
+      </div>
+      <div class="section">
+        <textarea id="outDismissal" readonly class="result-box"></textarea>
+      </div>
+    </div>
+
+    <!-- تبويب 4: طلب رول -->
+    <div id="tab4" class="tab-content">
+      <div class="section">
+        <span class="label">نوع الطلب</span>
+        <select id="roleType">
+          <option value="">اختر النوع</option>
+          <option value="1">إعطاء رول – إجازة خارجية</option>
+          <option value="2">إزالة رول – عودة من إجازة</option>
+          <option value="3">استقالة بدون منع</option>
+          <option value="4">استقالة مع منع 7 أيام</option>
+          <option value="5">استقالة مع منع 14 يوم</option>
+        </select>
+      </div>
+      <div class="section">
+        <span class="label">معرف العسكري (User ID)</span>
+        <input type="text" id="roleId" placeholder="مثال: 752565537451540481" />
+        <div class="help">سيُستخدم في: \`اسم العسكري :\` <@ID></div>
+      </div>
+      <div class="section" id="bulletinNumberField" style="display: none;">
+        <span class="label">رابط البرقية (اختياري)</span>
+        <input type="text" id="bulletinNumber" placeholder="مثال: https://discord.com/..." />
+      </div>
+      <div class="actions">
+        <button class="primary" id="genRole">إنشاء الطلب</button>
+        <button class="copy-btn" onclick="copyFrom('outRole')">نسخ</button>
+      </div>
+      <div class="section">
+        <textarea id="outRole" readonly class="result-box"></textarea>
+      </div>
+    </div>
+
+    <!-- تبويب 5: مصادرة العهدة -->
+    <div id="tab5" class="tab-content">
+      <div class="section">
+        <span class="label">معرف العسكري (User ID)</span>
+        <input type="text" id="confiscateId" placeholder="مثال: 752565537451540481" />
+        <div class="help">سيُستخدم في: \`الاسم :\` <@ID></div>
+      </div>
+      <div class="section">
+        <span class="label">السبب</span>
+        <select id="confiscateReason">
+          <option value="">اختر السبب</option>
+          <option value="اجازة داخلية">اجازة داخلية</option>
+          <option value="اجازة خارج شفت">اجازة خارج شفت</option>
+          <option value="استقالة">استقالة</option>
+          <option value="فصل">فصل</option>
+          <option value="انتداب">انتداب</option>
+          <option value="اجازة تاجر بوليتو">اجازة تاجر بوليتو</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="primary" id="genConfiscate">إنشاء نموذج السحب</button>
+        <button class="copy-btn" onclick="copyFrom('outConfiscate')">نسخ</button>
+      </div>
+      <div class="section">
+        <textarea id="outConfiscate" readonly class="result-box"></textarea>
+      </div>
+    </div>
+
+    <!-- حقوق النشر السفلية -->
+    <div class="copyright-bottom"> حرس الحدود - مكتب الشؤون الإدارية </div>
+  </div>
+
+  <script>
+    function getToday() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}/${m}/${d}`;
+    }
+
+    function addDays(dateStr, days) {
+      const [y, m, d] = dateStr.split('/').map(Number);
+      const date = new Date(y, m - 1, d);
+      date.setDate(date.getDate() + days);
+      return formatDate(date);
+    }
+
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}/${m}/${d}`;
+    }
+
+    function format12Hour(time24) {
+      const [hourStr, minuteStr] = time24.split(':');
+      let hour = parseInt(hourStr, 10);
+      const minute = minuteStr || '00';
+      const period = hour >= 12 ? 'م' : 'ص';
+      if (hour === 0) hour = 12;
+      else if (hour > 12) hour -= 12;
+      return `${hour}:${minute.padStart(2, '0')} ${period}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = getToday();
+      const extStart = document.getElementById('extStart');
+      const depStart = document.getElementById('depStart');
+      if (extStart) extStart.value = today;
+      if (depStart) depStart.value = today;
+
+      // تبديل التبويبات
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          const tabId = btn.dataset.tab;
+          document.getElementById(tabId).classList.add('active');
+        });
+      });
+
+      // إظهار/إخفاء حقل رابط البرقية في "طلب رول"
+      const roleTypeSelect = document.getElementById('roleType');
+      const bulletinField = document.getElementById('bulletinNumberField');
+      if (roleTypeSelect && bulletinField) {
+        roleTypeSelect.addEventListener('change', () => {
+          bulletinField.style.display = ['3', '4', '5'].includes(roleTypeSelect.value) ? 'block' : 'none';
+        });
+        // تحقق أولي
+        bulletinField.style.display = ['3', '4', '5'].includes(roleTypeSelect.value) ? 'block' : 'none';
+      }
+
+      // إظهار الحقول في "فصل / استقالة"
+      document.getElementById('dismissalType').addEventListener('change', () => {
+        const type = document.getElementById('dismissalType').value;
+        const codeField = document.getElementById('codeField');
+        const rankField = document.getElementById('rankField');
+        if (type === 'فصل' || type === 'استقالة') {
+          codeField.style.display = 'block';
+          rankField.style.display = (type === 'فصل') ? 'block' : 'none';
+        } else {
+          codeField.style.display = 'none';
+          rankField.style.display = 'none';
+        }
+      });
+
+      // إجازة خارجية
+      document.getElementById('genExt')?.addEventListener('click', () => {
+        const id = document.getElementById('extId').value.trim();
+        if (!/^\d+$/.test(id)) { alert('⚠️ المعرف يجب أن يكون أرقامًا فقط.'); return; }
+        const days = document.getElementById('extDays').value;
+        const start = document.getElementById('extStart').value;
+        const end = addDays(start, parseInt(days));
+        const out = document.getElementById('outExt');
+        out.value = `** ﷽**
+
+\`برقية رقم :\`**0000**
+
+\`الموضوع  :\` ** اجازة خارجية**
+
+ منشن : <@${id}>
+
+
+\`المدة :\` ( **${days} ايام  ** ) \`من تاريخ\` **${start}الى ${end}**
+
+\`وذلك يمنع عليك التواجد في المقاطعة الا بعد كسر الاجازة خلاف ذلك تعرض نفسك للفصل\`
+
+\`توقيع :\` <@&1333955330283147285>
+
+\`أعتماد :\`  <@1211838071524565023>
+
+|| <@&1333955330283147285> ||`;
+        out.dataset.realText = out.value;
+      });
+
+      // انتداب
+      document.getElementById('genDep')?.addEventListener('click', () => {
+        const id = document.getElementById('depId').value.trim();
+        const days = parseInt(document.getElementById('depDays').value);
+        const start = document.getElementById('depStart').value;
+        const end = addDays(start, days);
+        const sectorId = document.getElementById('depSector').value;
+        const out = document.getElementById('outDep');
+        if (!/^\d+$/.test(id)) { alert('⚠️ المعرف يجب أن يكون أرقامًا فقط.'); return; }
+        if (!sectorId) { alert('⚠️ اختر القطاع.'); return; }
+        const dayWord = days === 1 ? 'يوم' : 'أيام';
+        out.value = `** ﷽**
+
+\`برقيه رقم :\` ** 0000 **
+
+\`الموضوع :\` ** انتداب **
+
+\`العسكري :\`  ** <@${id}>  **
+
+\`المدة :\` **( ${days} ${dayWord}  ) من** تاريخ \`${start} الى** تاريخ \`${end}**
+
+\`القطاع المنتدب اليه :\` **${sectorId}**
+
+
+\`توقيع :\` <@&1333955330283147285>
+\`أعتماد :\`  <@1211838071524565023>
+
+|| <@&1333955330283147285> ||`;
+        out.dataset.realText = out.value;
+      });
+
+      // إجازة داخلية
+      document.getElementById('genInt')?.addEventListener('click', () => {
+        const soldierId = document.getElementById('intId').value.trim();
+        const editorId = document.getElementById('editorId').value.trim();
+        const hours = document.getElementById('intHours').value;
+        const remaining = document.getElementById('intRemaining').value.trim() || '0';
+        const startDay = document.getElementById('intStartDay').value;
+        const startTime24 = document.getElementById('intStartTime').value || '12:00';
+        const endDay = document.getElementById('intEndDay').value;
+        const endTime24 = document.getElementById('intEndTime').value || '18:00';
+        const out = document.getElementById('outInt');
+        if (!/^\d+$/.test(soldierId)) { alert('⚠️ معرف العسكري يجب أن يكون أرقامًا فقط.'); return; }
+        if (!/^\d+$/.test(editorId)) { alert('⚠️ معرف المحرر يجب أن يكون أرقامًا فقط.'); return; }
+        const startTime12 = format12Hour(startTime24);
+        const endTime12 = format12Hour(endTime24);
+        const remainingDisplay = `${remaining} ساعـــه`;
+        out.value = `**﷽**
+
+\`برقيه رقم :\` **0000**
+
+\`الموضوع : \`** إجازه داخليه ( أفــــراد ) (  1 ) **
+
+\`منشن العسكري :  \`  ** <@${soldierId}> **
+
+**\`مدة الاجازة : ${hours} ســاعـه \` ** 
+
+**من يوم  ${startDay}  الساعة ${startTime12} الى يوم ${endDay} ${endTime12} **
+
+** \`رصيد الساعات المتبقية : \` ${remainingDisplay} ** 
+ 
+**\`محرر الأجازة :  \` ** <@${editorId}>
+
+
+
+\` توقيـع  :\` <@&1333955330283147285>
+ 
+\`اعـتـماد  :\`  <@1211838071524565023>
+
+|| <@&1333955330283147285> ||
+|| <@&1333955142164156477> ||`;
+        out.dataset.realText = out.value;
+      });
+
+      // فصل / استقالة
+      document.getElementById('genDismissal')?.addEventListener('click', () => {
+        const type = document.getElementById('dismissalType').value;
+        const name = document.getElementById('personName').value.trim();
+        const id = document.getElementById('personId').value.trim();
+        const code = document.getElementById('personCode').value.trim();
+        const rank = document.getElementById('personRank').value;
+        const out = document.getElementById('outDismissal');
+        if (!type) { alert('⚠️ اختر نوع القرار (فصل أو استقالة).'); return; }
+        if (!name) { alert('⚠️ أدخل اسم الشخص.'); return; }
+        if (!/^\d+$/.test(id)) { alert('⚠️ معرف الشخص يجب أن يكون أرقامًا فقط.'); return; }
+        if (!/^\d+$/.test(code)) { alert('⚠️ الكود الوظيفي يجب أن يكون رقمًا.'); return; }
+        if (type === 'فصل') {
+          if (!rank) { alert('⚠️ اختر رتبة الفرد.'); return; }
+          const penaltyText = rank === 'عريف'
+            ? 'غرامة مليون يتم تسليمها للشؤون الإدارية و منع من التوظيف لمدة 7 ايام'
+            : 'غرامة مليون يتم تسليمها للشؤون الإدارية و منع من التوظيف لمدة 14 يوم';
+          out.value = `** ﷽ **
+
+\`برقيه رقم :\` **0000**
+
+\`الموضوع :\` ** فصل **
+
+\`قرار صادر من الشؤون الإدارية بحرس الحدود \`
+
+\`بفصل العسكري:\`  <@${id}>  **${name} [R-${code}]**
+
+\`${penaltyText}\` 
+
+\`السبب :\` ** استقاله برتبه { ${rank} }  **
+
+\`توقيـع  :\` <@&1333955330283147285> 
+
+\`اعـتـماد  :\` 
+
+**مسؤول مكتب الشؤون الإداريه : <@1211838071524565023>  **
+
+|| <@&1333955330283147285>||`;
+        } else if (type === 'استقالة') {
+          out.value = `**﷽**
+
+\`برقيه رقم :\` ** 0000 **
+
+\`الموضوع : \` ** استقالة **
+
+**بعد ماتم مناقشته مع المسؤولين وبعد مراجعة طلب الإستقالة تم قبول استقالة المدعو :**
+
+<@${id}>    **${name} [R-${code}]**
+
+
+** شاكرين مجهوداتك الملحوظه وسائلين المولى عز وجل التوفيق في وجهتك القادمة **
+
+
+\`توقيـع  :\` <@&1333955330283147285> 
+
+\`اعـتـماد  : \`
+
+**مسؤول مكتب الشؤون الإداريه : <@1211838071524565023>  **
+
+
+|| <@&1333955330283147285>  ||`;
+        }
+        out.dataset.realText = out.value;
+      });
+
+      // طلب رول
+      document.getElementById('genRole')?.addEventListener('click', () => {
+        const id = document.getElementById('roleId').value.trim();
+        const type = document.getElementById('roleType').value;
+        const bulletinLink = document.getElementById('bulletinNumber')?.value.trim() || '';
+        const out = document.getElementById('outRole');
+        if (!/^\d+$/.test(id)) { alert('⚠️ معرف العسكري يجب أن يكون أرقامًا فقط.'); return; }
+        if (!type) { alert('⚠️ اختر نوع الطلب.'); return; }
+        let text = '';
+        if (type === '1') {
+          text = `\`اسم العسكري :\` <@${id}>
+
+\`الموضوع :\` **اعطاء رول <@&1079860325056270427>  **
+
+\`السبب :\`   **   اجازة وظيفية ** 
+
+
+**<@&1333566912701136946>**
+**<@&1333567000395386890> **
+**<@&1333923910093242459>**
+**<@&1349160426960846909>**`;
+        } else if (type === '2') {
+          text = `\`اسم العسكري :\` <@${id}>
+
+\`الموضوع :\` **إزالة رول <@&1079860325056270427>  **
+
+\`السبب :\`   **  عودة من اجازة وظيفية** 
+
+
+**<@&1333566912701136946>**
+**<@&1333567000395386890> **
+**<@&1333923910093242459>**
+**<@&1349160426960846909>**`;
+        } else if (type === '3') {
+          text = `\`اسم العسكري :\` <@${id}>
+
+\`الموضوع :\` **ازاله رولات الحرس  + ازاله الرولات  في دسكورد التكتات + الاسم**
+
+\`السبب :\`   ** استقالة   **
+
+${bulletinLink ? `\`رابط البرقيه :\` ${bulletinLink}` : ''}
+
+**<@&1333566912701136946>**
+**<@&1333567000395386890> **
+**<@&1333923910093242459>**
+**<@&1349160426960846909>**`;
+        } else if (type === '4') {
+          text = `\`اسم العسكري :\` <@${id}>
+
+\`الموضوع :\` **ازاله رولات الحرس  + ازاله الرولات  في دسكورد التكتات + الاسم   + منع توظيف 7  يوم**
+
+\`السبب :\`   ** فصل   **
+
+${bulletinLink ? `\`رابط البرقيه :\` ${bulletinLink}` : ''}
+
+**<@&1333566912701136946>**
+**<@&1333567000395386890> **
+**<@&1333923910093242459>**
+**<@&1349160426960846909>**`;
+        } else if (type === '5') {
+          text = `\`اسم العسكري :\` <@${id}>
+
+\`الموضوع :\` **ازاله رولات الحرس  + ازاله الرولات  في دسكورد التكتات + الاسم   + منع توظيف 14  يوم**
+
+\`السبب :\`   ** فصل   **
+
+${bulletinLink ? `\`رابط البرقيه :\` ${bulletinLink}` : ''}
+
+**<@&1333566912701136946>**
+**<@&1333567000395386890> **
+**<@&1333923910093242459>**
+**<@&1349160426960846909>**`;
+        }
+        out.value = text.trim();
+        out.dataset.realText = text.trim();
+      });
+
+      // مصادرة العهدة
+      // مصادرة العهدة
+document.getElementById('genConfiscate')?.addEventListener('click', () => {
+  const id = document.getElementById('confiscateId').value.trim();
+  const reason = document.getElementById('confiscateReason').value;
+  const out = document.getElementById('outConfiscate');
+  if (!/^\d+$/.test(id)) { alert('⚠️ معرف العسكري يجب أن يكون أرقامًا فقط.'); return; }
+  if (!reason) { alert('⚠️ اختر السبب.'); return; }
+  out.value = `\`\`نموذج سحب العهده العسكريه\`\`
+
+\`الاسم :\`  <@${id}> 
+
+\`السبب :\` ${reason}
+
+ترسل نسخة الى  <@&1333955330283147285>   للإعتماد والتنفيذ`;
+  out.dataset.realText = out.value;
+});
+    });
+
+    function copyFrom(textareaId) {
+      const textarea = document.getElementById(textareaId);
+      if (!textarea || !textarea.value) {
+        alert('لا يوجد نص للنسخ.');
+        return;
+      }
+      const textToCopy = textarea.dataset.realText || textarea.value;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(textToCopy).catch(() => fallbackCopyTextToClipboard(textToCopy));
+      } else {
+        fallbackCopyTextToClipboard(textToCopy);
+      }
+    }
+
+    function fallbackCopyTextToClipboard(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      textArea.style.top = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        alert('فشلت عملية النسخ. يرجى النسخ يدويًّا.');
+      }
+      document.body.removeChild(textArea);
+    }
+  </script>
+</body>
+</html>
